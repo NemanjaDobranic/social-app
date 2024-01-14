@@ -1,0 +1,60 @@
+{
+  "name": "mern-simplesetup",
+  "version": "1.0.0",
+  "description": "A quick check for MERN stack application",
+  "scripts": {
+    "development": "cross-env NODE_ENV=development webpack --config webpack.config.server.js && node ./dist/server.generated.js",
+    "build": "cross-env NODE_ENV=development webpack"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NemanjaDobranic/mern-simplesetup.git"
+  },
+  "dependencies": {
+    "express": "4.18.2",
+    "mongodb": "6.3.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "dotenv": "16.3.1"
+  },
+  "devDependencies": {
+    "@pmmmwh/react-refresh-webpack-plugin": "0.5.11",
+    "@types/express": "4.17.21",
+    "@types/node": "20.11.0",
+    "@types/react": "18.2.47",
+    "@types/react-dom": "18.2.18",
+    "@types/webpack-dev-server": "4.7.2",
+    "@types/webpack-hot-middleware": "2.25.9",
+    "cross-env": "7.0.3",
+    "fork-ts-checker-webpack-plugin": "9.0.2",
+    "html-webpack-plugin": "5.6.0",
+    "react-refresh": "0.14.0",
+    "react-refresh-typescript": "2.0.9",
+    "ts-loader": "9.5.1",
+    "typescript": "5.3.3",
+    "webpack": "5.89.0",
+    "webpack-cli": "5.1.4",
+    "webpack-dev-middleware": "7.0.0",
+    "webpack-dev-server": "4.15.1",
+    "webpack-hot-middleware": "2.26.0",
+    "webpack-node-externals": "3.0.0"
+  },
+  "browserslist": [
+    ">0.2%",
+    "not dead",
+    "not op_mini all"
+  ],
+  "keywords": [
+    "react",
+    "node",
+    "express",
+    "mogodb",
+    "mern"
+  ],
+  "author": "Nemanja Dobranic",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/NemanjaDobranic/mern-simplesetup/issues"
+  },
+  "homepage": "https://github.com/NemanjaDobranic/mern-simplesetup#readme"
+}
