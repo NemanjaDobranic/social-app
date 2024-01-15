@@ -1,0 +1,7 @@
+{
+  "verbose": false,
+  "watch": ["./server/**/*.ts"],
+  "exec": "webpack --mode=development --config webpack.config.server.js && node ./dist/server.generated.js",
+  "ext": "js, mjs, json, ts",
+  "poolingInterval": 1000
+}
