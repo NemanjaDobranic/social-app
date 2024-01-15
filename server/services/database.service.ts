@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { connect, connection } from "mongoose";
+import { connect } from "mongoose";
 
 const connectToDatabase = async () => {
   const url = process.env.DB_CONN_STRING || "mongodb://127.0.0.1:27017";
