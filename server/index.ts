@@ -1,8 +1,7 @@
-import express from "express";
 import devBundle from "./devBundle";
 import { connectToDatabase } from "./services/database.service";
+import app from "./express";
 
-const app = express();
 //comment out before building for production
 devBundle.compile(app);
 
