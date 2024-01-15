@@ -40,6 +40,7 @@ const config: Configuration = {
   optimization: {
     runtimeChunk: "single",
   },
+  devtool: "source-map",
   resolve: {
     extensions: [".tsx", ".ts", ".js"],
   },
