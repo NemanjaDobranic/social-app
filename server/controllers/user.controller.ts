@@ -4,14 +4,21 @@ import { ReasonPhrases, StatusCodes } from "http-status-codes";
 import errorHandler from "../helpers/dbErrorHandler";
 import { Types, FlattenMaps } from "mongoose";
 
-interface TypedRequest extends Request {
+interface CreateUserRequest extends Request {
   body: User;
-  profile?: FlattenMaps<UserDocument> & {
+}
+interface UpdateUserRequest extends Request {
+  body: Partial<User>;
+}
+type Locals = {
+  profile: FlattenMaps<UserDocument> & {
     _id: Types.ObjectId;
   };
-}
+};
+type ResponseWithProfileLocal = Response<any, Locals>;
+type ResponseWithOptionalProfileLocal = Response<any, Partial<Locals>>;
 
-export const create = async (req: TypedRequest, res: Response) => {
+export const create = async (req: CreateUserRequest, res: Response) => {
   const user: User = req.body;
   try {
     await UserModel.create(user);
@@ -35,60 +42,78 @@ export const list = async (_: Request, res: Response) => {
 };
 
 export const userByID = async (
-  req: TypedRequest,
-  res: Response,
+  _: Request,
+  res: ResponseWithOptionalProfileLocal,
   next: NextFunction,
   id: String
 ) => {
   try {
     const user = await UserModel.findById(id).lean();
     if (!user) {
-      return res.status(StatusCodes.NOT_FOUND).send(ReasonPhrases.NOT_FOUND);
+      return res.status(StatusCodes.NOT_FOUND).send("User not found");
     }
-    req.profile = user;
+    res.locals.profile = user;
     next();
   } catch (error) {
-    return res.status(StatusCodes.BAD_REQUEST).send(ReasonPhrases.BAD_REQUEST);
+    return res.status(StatusCodes.BAD_REQUEST).send("Could not retrieve user");
   }
 };
 
-export const read = (req: TypedRequest, res: Response) => {
-  if (req.profile) {
-    const { salt, hashed_password, __v, ...user } = req.profile;
-    return res.json(user);
-  } else {
-    return res.status(StatusCodes.BAD_REQUEST).json({
-      error: "No user found",
+export const read = (_: Request, res: ResponseWithProfileLocal) => {
+  try {
+    res.json(getPojoUser(res.locals.profile));
+  } catch (error) {
+    return res.status(StatusCodes.BAD_REQUEST).send({
+      error: error.message,
     });
   }
 };
 
-export const update = async (req: TypedRequest, res: Response) => {
+export const update = async (
+  req: UpdateUserRequest,
+  res: ResponseWithProfileLocal
+) => {
   try {
     const user = {
-      ...req.profile,
+      ...res.locals.profile,
       ...req.body,
       updated: new Date(Date.now()),
     };
-    const response = await UserModel.findByIdAndUpdate(user._id, user).lean();
-    res.json(response);
+    const updated = await UserModel.findByIdAndUpdate(user._id, user, {
+      new: true,
+    }).lean();
+    res.json(getPojoUser(updated));
   } catch (error) {
-    return res
-      .status(StatusCodes.BAD_REQUEST)
-      .json({ error: errorHandler.getErrorMessage(error) });
+    return res.status(StatusCodes.BAD_REQUEST).json({
+      error:
+        error instanceof TypeError
+          ? error.message
+          : errorHandler.getErrorMessage(error),
+    });
   }
 };
 
-export const remove = async (req: TypedRequest, res: Response) => {
+export const remove = async (_: Request, res: ResponseWithProfileLocal) => {
   try {
-    await UserModel.findByIdAndDelete(
-      req.profile?._id,
-      req.profile?.toObject()
-    );
+    await UserModel.findByIdAndDelete(res.locals.profile._id);
     res.status(StatusCodes.NO_CONTENT).send(ReasonPhrases.NO_CONTENT);
   } catch (error) {
     return res
       .status(StatusCodes.BAD_REQUEST)
       .json({ error: errorHandler.getErrorMessage(error) });
   }
+};
+
+const getPojoUser = (
+  user:
+    | (FlattenMaps<UserDocument> & {
+        _id: Types.ObjectId;
+      })
+    | null
+) => {
+  if (user) {
+    const { salt, hashed_password, __v, ...response } = user;
+    return response;
+  }
+  throw new TypeError("User cannot be null");
 };
