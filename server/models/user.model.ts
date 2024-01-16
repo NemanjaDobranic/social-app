@@ -1,25 +1,27 @@
-import { Schema, Model } from "mongoose";
+import { Document, Model, model, Query, Schema, Types } from "mongoose";
 import { createHmac } from "crypto";
 
-interface IUser {
+export interface User {
   name: String;
   email: String;
   created: Date;
   updated: Date;
-  _password?: String;
   hashed_password: String;
   salt: String;
 }
 
-interface IUserMethods {
+interface UserBaseDocument extends User, Document {
+  _password: String;
   authenticate(plainText: String): Boolean;
   encryptPassword(password: String): String;
   makeSalt(): String;
 }
 
-type UserModel = Model<IUser, {}, IUserMethods>;
+export interface UserDocument extends UserBaseDocument {}
 
-const UserSchema = new Schema<IUser, UserModel, IUserMethods>({
+export interface UserModel extends Model<UserDocument> {}
+
+const UserSchema = new Schema<UserDocument, UserModel>({
   name: {
     type: String,
     trim: true,
@@ -30,7 +32,7 @@ const UserSchema = new Schema<IUser, UserModel, IUserMethods>({
     trim: true,
     unique: true,
     match: [/.+\@.+\..+/, "Please fill a valid email address"],
-    rquired: [true, "Email is required"],
+    required: [true, "Email is required"],
   },
   created: {
     type: Date,
@@ -44,16 +46,18 @@ const UserSchema = new Schema<IUser, UserModel, IUserMethods>({
   salt: String,
 });
 
+//Virtual
 UserSchema.virtual("password")
   .set(function (password: String) {
     this._password = password;
     this.salt = this.makeSalt();
     this.hashed_password = this.encryptPassword(password);
   })
-  .get(function () {
+  .get(function (this: UserDocument) {
     return this._password;
   });
 
+//Methods
 UserSchema.methods = {
   encryptPassword: function (password) {
     try {
@@ -72,6 +76,7 @@ UserSchema.methods = {
   },
 };
 
+//Validators
 UserSchema.path("hashed_password").validate(function () {
   if (this._password && this._password.length < 6) {
     this.invalidate("_password", "Password must be at least 6 characters.");
@@ -82,4 +87,4 @@ UserSchema.path("hashed_password").validate(function () {
   }
 });
 
-export default UserSchema;
+export default model<UserDocument, UserModel>("User", UserSchema);
