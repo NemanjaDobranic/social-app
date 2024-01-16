@@ -11,17 +11,18 @@
     "url": "git+https://github.com/NemanjaDobranic/mern-simplesetup.git"
   },
   "dependencies": {
-    "express": "4.18.2",
-    "mongodb": "6.3.0",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "dotenv": "16.3.1",
     "body-parser": "1.20.2",
-    "cookie-parser": "1.4.6",
     "compression": "1.7.4",
-    "helmet": "7.1.0",
+    "cookie-parser": "1.4.6",
     "cors": "2.8.5",
-    "mongoose": "8.0.4"
+    "dotenv": "16.3.1",
+    "express": "4.18.2",
+    "helmet": "7.1.0",
+    "http-status-codes": "^2.3.0",
+    "mongodb": "6.3.0",
+    "mongoose": "8.0.4",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
   },
   "devDependencies": {
     "@pmmmwh/react-refresh-webpack-plugin": "0.5.11",
@@ -34,6 +35,7 @@
     "cross-env": "7.0.3",
     "fork-ts-checker-webpack-plugin": "9.0.2",
     "html-webpack-plugin": "5.6.0",
+    "nodemon": "3.0.2",
     "react-refresh": "0.14.0",
     "react-refresh-typescript": "2.0.9",
     "ts-loader": "9.5.1",
@@ -43,8 +45,7 @@
     "webpack-dev-middleware": "7.0.0",
     "webpack-dev-server": "4.15.1",
     "webpack-hot-middleware": "2.26.0",
-    "webpack-node-externals": "3.0.0",
-    "nodemon": "3.0.2"
+    "webpack-node-externals": "3.0.0"
   },
   "browserslist": [
     ">0.2%",
