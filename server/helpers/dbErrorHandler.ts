@@ -1,38 +1,37 @@
-import { MongoError } from "mongodb";
-const getErrorMessage = (error: MongoError) => {
+import { Error, mongo } from "mongoose";
+
+export type DatabaseRelatedError = mongo.MongoServerError | Error;
+
+const getErrorMessage = (error: DatabaseRelatedError) => {
   let message = "";
 
-  if (error.code) {
+  if (error instanceof mongo.MongoServerError) {
     switch (error.code) {
       case 11000:
-      case 11001:
         message = getUniqueErrorMessage(error);
         break;
       default:
         message = "Something went wrong";
         break;
     }
+  } else if (error instanceof Error.ValidationError) {
+    message = Object.values(error.errors)
+      .map((err) => err.message)
+      .join(". ");
+    message += ".";
   }
 
   return message;
 };
 
-const getUniqueErrorMessage = (error: MongoError): string => {
+const getUniqueErrorMessage = (error: mongo.MongoServerError): string => {
   let output = "";
   try {
-    let fieldName = error.message.substring(
-      error.message.lastIndexOf(".$") + 2,
-      error.message.lastIndexOf("_1")
-    );
-    output =
-      fieldName.charAt(0).toUpperCase() +
-      fieldName.slice(1) +
-      " already exists";
+    output = Object.values(error.keyValue)[0] + " already exists";
   } catch (_) {
     output = "Unique field already exists";
   }
   return output;
 };
 
-
-export default {getErrorMessage}
+export default { getErrorMessage };
