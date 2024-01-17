@@ -7,11 +7,20 @@ import {
   remove,
   userByID,
 } from "../controllers/user.controller";
+import {
+  requireSignIn,
+  hasAuthorization,
+} from "../controllers/auth.controller";
 
 const router = Router();
 
 router.route("/api/users").get(list).post(create);
-router.route("/api/users/:userId").get(read).put(update).delete(remove);
+
 router.param("userId", userByID);
+router
+  .route("/api/users/:userId")
+  .get(requireSignIn, read)
+  .put(requireSignIn, hasAuthorization, update)
+  .delete(requireSignIn, hasAuthorization, remove);
 
 export default router;
