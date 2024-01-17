@@ -4,7 +4,9 @@ import cookieParser from "cookie-parser";
 import compress from "compression";
 import helmet from "helmet";
 import cors from "cors";
+//Routes imports
 import userRoutes from "./routes/user.routes";
+import authRoutes from "./routes/auth.routes";
 
 const app = express();
 
@@ -17,6 +19,6 @@ app.use(helmet());
 app.use(cors());
 
 //Routes
-app.use("/", userRoutes);
+app.use("/", [userRoutes, authRoutes]);
 
 export default app;
