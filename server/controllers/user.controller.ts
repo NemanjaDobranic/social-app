@@ -15,7 +15,7 @@ type Locals = {
     _id: Types.ObjectId;
   };
 };
-type ResponseWithProfileLocal = Response<any, Locals>;
+export type ResponseWithProfileLocal = Response<any, Locals>;
 type ResponseWithOptionalProfileLocal = Response<any, Partial<Locals>>;
 
 export const create = async (req: CreateUserRequest, res: Response) => {
