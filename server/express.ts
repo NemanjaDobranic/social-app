@@ -7,6 +7,8 @@ import cors from "cors";
 //Routes imports
 import userRoutes from "./routes/user.routes";
 import authRoutes from "./routes/auth.routes";
+//Error handlers
+import { globalErrorHandler } from "./helpers/globalErrorHandler";
 
 const app = express();
 
@@ -18,7 +20,8 @@ app.use(compress());
 app.use(helmet());
 app.use(cors());
 
-//Routes
+//mount routes
 app.use("/", [userRoutes, authRoutes]);
 
+app.use(globalErrorHandler);
 export default app;
