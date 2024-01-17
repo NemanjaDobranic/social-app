@@ -1,8 +1,10 @@
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import UserModel from "../models/user.model";
 import { StatusCodes } from "http-status-codes";
 import { sign } from "jsonwebtoken";
+import { expressjwt as jwt, Request as AuthorizedRequest } from "express-jwt";
 import "dotenv/config";
+import { ResponseWithProfileLocal } from "./user.controller";
 
 interface SignInRequest extends Request {
   body: {
@@ -51,4 +53,26 @@ export const signOut = (_: Request, res: Response) => {
   });
 };
 
+export const requireSignIn = jwt({
+  secret: process.env.JWT_SECRET as string,
+  algorithms: ["HS256"],
+});
 
+export const hasAuthorization = (
+  req: AuthorizedRequest,
+  res: ResponseWithProfileLocal,
+  next: NextFunction
+) => {
+  const authorized =
+    req.auth &&
+    res.locals.profile &&
+    req.auth._id === res.locals.profile._id.toString();
+
+  if (!authorized) {
+    return res.status(StatusCodes.FORBIDDEN).json({
+      error: "User is not authorized",
+    });
+  }
+
+  next();
+};
