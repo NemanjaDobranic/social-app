@@ -6,7 +6,6 @@ import HtmlWebpackPlugin from "html-webpack-plugin";
 import ReactRefreshTypeScript from "react-refresh-typescript";
 
 const isDevelopment = process.env.NODE_ENV !== "production";
-
 const config: Configuration = {
   mode: isDevelopment ? "development" : "production",
   entry: [
@@ -35,6 +34,10 @@ const config: Configuration = {
           },
         ],
       },
+      {
+        test: /\.(png|svg|jpg|jpeg|gif)$/i,
+        type: "asset/resource",
+      },
     ],
   },
   optimization: {
@@ -59,7 +62,7 @@ const config: Configuration = {
       filename: "index.html",
       template: "./client/public/index.html",
     }),
-    new HotModuleReplacementPlugin(),
+    isDevelopment && new HotModuleReplacementPlugin(),
   ].filter(Boolean),
 };
 
