@@ -28,7 +28,9 @@ export const signIn = async (req: SignInRequest, res: Response) => {
       });
     }
 
-    const token = sign({ _id: user.id }, process.env.JWT_SECRET as string);
+    const token = sign({ _id: user.id }, process.env.JWT_SECRET as string, {
+      algorithm: "HS512",
+    });
     res.cookie("token", token, { expires: new Date(Date.now() + 9999) });
 
     return res.json({
@@ -55,7 +57,7 @@ export const signOut = (_: Request, res: Response) => {
 
 export const requireSignIn = jwt({
   secret: process.env.JWT_SECRET as string,
-  algorithms: ["HS256"],
+  algorithms: ["HS512"],
 });
 
 export const hasAuthorization = (
