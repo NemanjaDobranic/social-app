@@ -3,7 +3,7 @@ import { signIn, signOut } from "../controllers/auth.controller";
 
 const router = Router();
 
-router.route("/auth/signIn").post(signIn);
-router.route("/auth/signOut").get(signOut);
+router.route("/auth/sign-in").post(signIn);
+router.route("/auth/sign-out").get(signOut);
 
 export default router;
