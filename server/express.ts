@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import compress from "compression";
 import helmet from "helmet";
 import cors from "cors";
+import { join } from "path";
 //Routes imports
 import userRoutes from "./routes/user.routes";
 import authRoutes from "./routes/auth.routes";
@@ -11,6 +12,7 @@ import authRoutes from "./routes/auth.routes";
 import { globalErrorHandler } from "./helpers/globalErrorHandler";
 
 const app = express();
+const CURRENT_WORKING_DIR = process.cwd();
 
 //Middlewares
 app.use(bodyParser.json());
@@ -22,6 +24,8 @@ app.use(cors());
 
 //mount routes
 app.use("/", [userRoutes, authRoutes]);
+
+app.use("/dist", express.static(join(CURRENT_WORKING_DIR, "dist")));
 
 app.use(globalErrorHandler);
 export default app;
