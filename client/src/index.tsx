@@ -1,10 +1,9 @@
-import React, { createElement } from "react";
+import React from "react";
 import { createRoot } from "react-dom/client";
-import HelloWorld from "./HelloWorld";
+import App from "./App";
 
 const container = document.getElementById("root");
 if (container) {
-      const root = createRoot(container);
-      root.render(<HelloWorld />); 
+  const root = createRoot(container);
+  root.render(<App />);
 }
-
