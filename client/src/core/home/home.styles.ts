@@ -4,6 +4,7 @@ import {
   CardMedia as PlainCardMedia,
   Typography as PlainTypography,
 } from "@mui/material";
+import "../../theme";
 
 export const Card = styled(PlainCard)(({ theme }) => ({
   maxWidth: 600,

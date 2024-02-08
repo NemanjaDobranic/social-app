@@ -1,7 +1,9 @@
 import React from "react";
 import { Card, CardMedia, Typography } from "./home.styles";
 import { CardContent } from "@mui/material";
+import "../../types/image";
 import UnicornImg from "../../../public/assets/images/unicorn-bike.jpg";
+import { Link } from "react-router-dom";
 
 const Home = () => {
   return (
@@ -12,6 +14,8 @@ const Home = () => {
         <Typography variant="body1">
           Welcome to the MERN Skeleton home page.
         </Typography>
+
+        <Link to="/users">Users</Link>
       </CardContent>
     </Card>
   );
