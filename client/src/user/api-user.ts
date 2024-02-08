@@ -1,22 +1,24 @@
-import { ProfileSignup, User, UserParams } from "../types/user";
+import { CustomError } from "../types/custom-error";
+import { ProfileSignUp, User, UserParams } from "../types/user";
 
 const url = "/api/users";
 
-export const create = async (user: ProfileSignup) => {
-  try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(user),
-    });
+export const create = async (user: ProfileSignUp) => {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(user),
+  });
 
-    return await response.json();
-  } catch (error) {
-    console.log(error);
+  const data = await response.json();
+  if (response.status === 200) {
+    return data;
   }
+
+  throw new Error((data as CustomError).error);
 };
 
 export const list = async (signal: AbortSignal) => {
@@ -58,7 +60,7 @@ export const read = async (
 export const update = async (
   params: UserParams,
   token: string,
-  user: ProfileSignup
+  user: ProfileSignUp
 ) => {
   try {
     const response = await fetch(`${url}/${params.userId}`, {
