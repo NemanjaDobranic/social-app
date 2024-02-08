@@ -15,7 +15,7 @@ const Home = () => {
           Welcome to the MERN Skeleton home page.
         </Typography>
 
-        <Link to="/users">Users</Link>
+        <Link to="/sign-up">Sign Up</Link>
       </CardContent>
     </Card>
   );

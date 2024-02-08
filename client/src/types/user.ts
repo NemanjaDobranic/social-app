@@ -1,5 +1,5 @@
-export interface ProfileSignup {
-  username: string;
+export interface ProfileSignUp {
+  name: string;
   email: string;
   password: string;
 }
