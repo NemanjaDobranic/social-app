@@ -1,7 +1,7 @@
 import { ThemeProvider } from "@mui/material/styles";
 import React from "react";
 import { BrowserRouter } from "react-router-dom";
-import theme from "../theme";
+import theme from "./theme";
 import MainRouter from "./MainRouter";
 
 const App = () => {
