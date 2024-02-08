@@ -1,3 +1,6 @@
+import { pink } from "@mui/material/colors";
+import { createTheme } from "@mui/material/styles";
+
 declare module "@mui/material/styles/createPalette" {
   interface Palette {
     openTitle: string;
@@ -8,9 +11,6 @@ declare module "@mui/material/styles/createPalette" {
     protectedTitle?: string;
   }
 }
-
-import { pink } from "@mui/material/colors";
-import { createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
   typography: {
