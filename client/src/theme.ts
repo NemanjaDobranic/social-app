@@ -33,6 +33,14 @@ const theme = createTheme({
     protectedTitle: pink["400"],
     mode: "light",
   },
+
+  components: {
+    MuiTextField: {
+      defaultProps: {
+        variant: "standard",
+      },
+    },
+  },
 });
 
 export default theme;
