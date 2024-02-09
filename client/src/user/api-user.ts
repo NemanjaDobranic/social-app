@@ -41,21 +41,22 @@ export const read = async (
   token: string,
   signal: AbortSignal
 ) => {
-  try {
-    const response = await fetch(`${url}/${params.userId}`, {
-      method: "GET",
-      signal: signal,
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token,
-      },
-    });
+  const response = await fetch(`${url}/${params.userId}`, {
+    method: "GET",
+    signal: signal,
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token,
+    },
+  });
+  const data = await response.json();
 
-    return await response.json();
-  } catch (error) {
-    console.log(error);
+  if (response.status === StatusCodes.OK) {
+    return data as User;
   }
+
+  throw new Error((data as CustomError).error);
 };
 
 export const update = async (
@@ -63,21 +64,22 @@ export const update = async (
   token: string,
   user: ProfileSignUp
 ) => {
-  try {
-    const response = await fetch(`${url}/${params.userId}`, {
-      method: "PUT",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token,
-      },
-      body: JSON.stringify(user),
-    });
+  const response = await fetch(`${url}/${params.userId}`, {
+    method: "PUT",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token,
+    },
+    body: JSON.stringify(user),
+  });
 
-    return await response.json();
-  } catch (error) {
-    console.log(error);
+  const data = await response.json();
+  if (response.status === StatusCodes.OK) {
+    return data as User;
   }
+
+  throw new Error((data as CustomError).error);
 };
 
 export const remove = async (params: UserParams, token: string) => {
