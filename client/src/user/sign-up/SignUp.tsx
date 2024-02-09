@@ -1,12 +1,12 @@
 import React from "react";
 import { ChangeEvent, useState } from "react";
 import {
-  Button,
-  Card,
-  ErrorTypography,
-  Icon,
-  TextField,
-  Typography,
+  SubmitButton,
+  Wrapper,
+  ErrorText,
+  ErrorIcon,
+  Heading,
+  InputField,
 } from "./sign-up.styles";
 import {
   CardActions,
@@ -16,6 +16,7 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
+  Button,
 } from "@mui/material";
 import { ProfileSignUp } from "../../types/user";
 import { create } from "../api-user";
@@ -50,17 +51,17 @@ const SignUp = () => {
 
   return (
     <>
-      <Card>
+      <Wrapper>
         <CardContent>
-          <Typography variant="h6">Sign Up</Typography>
-          <TextField
+          <Heading variant="h6">Sign Up</Heading>
+          <InputField
             id="name"
             label="Name"
             value={values.name}
             onChange={handleChange("name")}
             margin="normal"
           />
-          <TextField
+          <InputField
             id="email"
             type="email"
             label="Email"
@@ -68,7 +69,7 @@ const SignUp = () => {
             onChange={handleChange("email")}
             margin="normal"
           />
-          <TextField
+          <InputField
             id="password"
             label="Password"
             type="password"
@@ -77,23 +78,23 @@ const SignUp = () => {
             margin="normal"
           />
           {values.error && (
-            <ErrorTypography color="error">
-              <Icon>error</Icon>
+            <ErrorText color="error">
+              <ErrorIcon>error</ErrorIcon>
               {values.error}
-            </ErrorTypography>
+            </ErrorText>
           )}
         </CardContent>
         <CardActions>
-          <Button
+          <SubmitButton
             color="primary"
             variant="contained"
             type="submit"
             onClick={submit}
           >
             Submit
-          </Button>
+          </SubmitButton>
         </CardActions>
-      </Card>
+      </Wrapper>
 
       <Dialog open={values.open} hideBackdrop>
         <DialogTitle>New Account</DialogTitle>

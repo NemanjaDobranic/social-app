@@ -1,14 +1,14 @@
 import {
   styled,
-  Button as PlainButton,
-  Card as PlainCard,
-  Icon as PlainIcon,
-  TextField as PlainTextField,
-  Typography as PlainTypography,
+  Button,
+  Card,
+  Icon,
+  TextField,
+  Typography,
 } from "@mui/material";
 import "../../theme";
 
-export const Card = styled(PlainCard)(({ theme }) => ({
+export const Wrapper = styled(Card)(({ theme }) => ({
   maxWidth: 600,
   margin: "auto",
   textAlign: "center",
@@ -16,27 +16,27 @@ export const Card = styled(PlainCard)(({ theme }) => ({
   paddingBottom: theme.spacing(2),
 }));
 
-export const Typography = styled(PlainTypography)(({ theme }) => ({
+export const Heading = styled(Typography)(({ theme }) => ({
   marginTop: theme.spacing(2),
   color: theme.palette.openTitle,
 }));
 
-export const TextField = styled(PlainTextField)(({ theme }) => ({
+export const InputField = styled(TextField)(({ theme }) => ({
   marginLeft: theme.spacing(1),
   marginRight: theme.spacing(1),
   width: 300,
 }));
 
-export const Button = styled(PlainButton)(({ theme }) => ({
+export const SubmitButton = styled(Button)(({ theme }) => ({
   margin: "auto",
   marginBottom: theme.spacing(2),
 }));
 
-export const Icon = styled(PlainIcon)(() => ({
+export const ErrorIcon = styled(Icon)(() => ({
   verticalAlign: "middle",
 }));
 
-export const ErrorTypography = styled(PlainTypography)(({ theme }) => ({
+export const ErrorText = styled(Typography)(({ theme }) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
