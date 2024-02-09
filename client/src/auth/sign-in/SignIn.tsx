@@ -12,6 +12,7 @@ import { CardActions, CardContent } from "@mui/material";
 import { signIn } from "../api-auth";
 import { Credential } from "../../types/auth";
 import { useLocation, useNavigate } from "react-router-dom";
+import { authenticate } from "../auth-helper";
 
 const SignIn = () => {
   const [values, setValues] = useState({
@@ -34,7 +35,7 @@ const SignIn = () => {
     };
 
     signIn(user)
-      .then((_) => navigate(location.state || "/"))
+      .then((data) => authenticate(data, () => navigate(location.state || "/")))
       .catch((error) => setValues({ ...values, error: error.message }));
   };
 
