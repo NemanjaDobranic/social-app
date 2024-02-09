@@ -1,23 +1,23 @@
 import React from "react";
-import { Card, CardMedia, Typography } from "./home.styles";
-import { CardContent } from "@mui/material";
+import { Wrapper, WelcomeText, ImageMedia } from "./home.styles";
+import { CardContent, Typography } from "@mui/material";
 import "../../types/image";
 import UnicornImg from "../../../public/assets/images/unicorn-bike.jpg";
 import { Link } from "react-router-dom";
 
 const Home = () => {
   return (
-    <Card>
+    <Wrapper>
       <Typography variant="h6">Home Page</Typography>
-      <CardMedia image={UnicornImg} title="Unicorn Bicycle" />
+      <ImageMedia image={UnicornImg} title="Unicorn Bicycle" />
       <CardContent>
-        <Typography variant="body1">
+        <WelcomeText variant="body1">
           Welcome to the MERN Skeleton home page.
-        </Typography>
+        </WelcomeText>
 
         <Link to="/sign-up">Sign Up</Link>
       </CardContent>
-    </Card>
+    </Wrapper>
   );
 };
 
