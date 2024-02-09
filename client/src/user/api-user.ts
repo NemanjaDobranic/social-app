@@ -1,3 +1,4 @@
+import { StatusCodes } from "http-status-codes";
 import { CustomError } from "../types/custom-error";
 import { ProfileSignUp, User, UserParams } from "../types/user";
 
@@ -14,7 +15,7 @@ export const create = async (user: ProfileSignUp) => {
   });
 
   const data = await response.json();
-  if (response.status === 200) {
+  if (response.status === StatusCodes.OK) {
     return data;
   }
 
