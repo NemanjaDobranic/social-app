@@ -83,18 +83,18 @@ export const update = async (
 };
 
 export const remove = async (params: UserParams, token: string) => {
-  try {
-    const response = await fetch(`${url}/${params.userId}`, {
-      method: "DELETE",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token,
-      },
-    });
+  const response = await fetch(`${url}/${params.userId}`, {
+    method: "DELETE",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token,
+    },
+  });
 
-    return await response.json();
-  } catch (error) {
-    console.log(error);
+  if (response.status === StatusCodes.NO_CONTENT) {
+    return true;
   }
+
+  throw new Error(({ error: "Could not delete user" } as CustomError).error);
 };
