@@ -3,7 +3,6 @@ import { Wrapper, WelcomeText, ImageMedia } from "./home.styles";
 import { CardContent, Typography } from "@mui/material";
 import "../../types/image";
 import UnicornImg from "../../../public/assets/images/unicorn-bike.jpg";
-import { Link } from "react-router-dom";
 
 const Home = () => {
   return (
@@ -14,8 +13,6 @@ const Home = () => {
         <WelcomeText variant="body1">
           Welcome to the MERN Skeleton home page.
         </WelcomeText>
-
-        <Link to="/sign-up">Sign Up</Link>
       </CardContent>
     </Wrapper>
   );
