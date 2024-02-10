@@ -7,20 +7,24 @@ import SignIn from "./auth/sign-in/SignIn";
 import Profile from "./user/profile/Profile";
 import EditProfile from "./user/edit-profile/EditProfile";
 import PrivateRoute from "./auth/PrivateRoute";
+import Menu from "./core/menu/Menu";
 
 const MainRouter = () => {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/users" element={<Users />} />
-      <Route path="/sign-up" element={<SignUp />} />
-      <Route path="/sign-in" element={<SignIn />} />
+    <>
+      <Menu />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/users" element={<Users />} />
+        <Route path="/sign-up" element={<SignUp />} />
+        <Route path="/sign-in" element={<SignIn />} />
 
-      <Route path="/user/" element={<PrivateRoute />}>
-        <Route path=":userId" element={<Profile />} />
-        <Route path="edit/:userId" element={<EditProfile />} />
-      </Route>
-    </Routes>
+        <Route path="/user/" element={<PrivateRoute />}>
+          <Route path=":userId" element={<Profile />} />
+          <Route path="edit/:userId" element={<EditProfile />} />
+        </Route>
+      </Routes>
+    </>
   );
 };
 
