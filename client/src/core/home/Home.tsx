@@ -1,5 +1,5 @@
 import React from "react";
-import { Wrapper, WelcomeText, ImageMedia } from "./home.styles";
+import { Wrapper, Heading, ImageMedia } from "./home.styles";
 import { CardContent, Typography } from "@mui/material";
 import "../../types/image";
 import UnicornImg from "../../../public/assets/images/unicorn-bike.jpg";
@@ -7,12 +7,12 @@ import UnicornImg from "../../../public/assets/images/unicorn-bike.jpg";
 const Home = () => {
   return (
     <Wrapper>
-      <Typography variant="h6">Home Page</Typography>
+      <Heading variant="h6">Home Page</Heading>
       <ImageMedia image={UnicornImg} title="Unicorn Bicycle" />
       <CardContent>
-        <WelcomeText variant="body1">
+        <Typography variant="body1">
           Welcome to the MERN Skeleton home page.
-        </WelcomeText>
+        </Typography>
       </CardContent>
     </Wrapper>
   );

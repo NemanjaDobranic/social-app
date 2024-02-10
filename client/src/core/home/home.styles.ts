@@ -12,7 +12,7 @@ export const Wrapper = styled(Card)(({ theme }) => ({
   marginTop: theme.spacing(5),
 }));
 
-export const WelcomeText = styled(Typography)(({ theme }) => ({
+export const Heading = styled(Typography)(({ theme }) => ({
   padding: `${theme.spacing(3)} ${theme.spacing(2.5)} ${theme.spacing(2)}`,
   color: theme.palette.openTitle,
 }));
