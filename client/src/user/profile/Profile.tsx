@@ -17,6 +17,7 @@ import { read } from "../api-user";
 import { useNavigate, useParams } from "react-router";
 import { User } from "../../types/user";
 import { Jwt } from "../../types/auth";
+import DeleteUser from "../delete-user/DeleteUser";
 
 const Profile = () => {
   const [user, setUser] = useState<User>({
@@ -61,6 +62,7 @@ const Profile = () => {
                   <Edit />
                 </IconButton>
               </Link>
+              <DeleteUser />
             </ListItemSecondaryAction>
           )}
         </ListItem>
