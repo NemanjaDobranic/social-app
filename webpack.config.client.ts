@@ -45,8 +45,8 @@ const config: Configuration = {
         test: /\.(png|svg|jpg|jpeg|gif)$/i,
         type: "asset/resource",
         generator: {
-          filename: 'images/[hash][ext][query]'
-        }
+          filename: "images/[hash][ext][query]",
+        },
       },
     ],
   },
@@ -63,6 +63,7 @@ const config: Configuration = {
     isDevelopment && new HotModuleReplacementPlugin(),
     new NodePolyfillPlugin(),
   ].filter(Boolean),
+  devtool: isDevelopment ? "cheap-module-source-map" : false,
 };
 
 export default config;
