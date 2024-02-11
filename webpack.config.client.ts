@@ -3,6 +3,8 @@ import { join } from "path";
 import ReactRefreshPlugin from "@pmmmwh/react-refresh-webpack-plugin";
 import ForkTsCheckerWebpackPlugin from "fork-ts-checker-webpack-plugin";
 import ReactRefreshTypeScript from "react-refresh-typescript";
+import NodePolyfillPlugin from "node-polyfill-webpack-plugin";
+
 const CURRENT_WORKING_DIR = process.cwd();
 
 const isDevelopment = process.env.NODE_ENV !== "production";
@@ -59,6 +61,7 @@ const config: Configuration = {
       },
     }),
     isDevelopment && new HotModuleReplacementPlugin(),
+    new NodePolyfillPlugin(),
   ].filter(Boolean),
 };
 
