@@ -15,7 +15,7 @@ const config = {
   output: {
     path: join(CURRENT_WORKING_DIR, "dist"),
     filename: "server.generated.js",
-    publicPath: "/",
+    publicPath: "/dist/",
   },
   devServer: {
     client: { overlay: false },
