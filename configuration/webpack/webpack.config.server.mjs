@@ -28,14 +28,17 @@ const config = {
           {
             loader: "ts-loader",
             options: {
-              configFile: "tsconfig.server.json",
+              configFile: join(
+                CURRENT_WORKING_DIR,
+                "configuration/tsconfig/tsconfig.server.json"
+              ),
               transpileOnly: true,
             },
           },
         ],
       },
       {
-        test: /\.(png|svg|jpg|jpeg|gif)$/i,
+        test: /\.(png|svg|jpg|jpeg|gif|ico)$/i,
         type: "asset/resource",
         generator: {
           filename: "images/[hash][ext][query]",

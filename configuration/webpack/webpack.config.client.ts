@@ -29,8 +29,14 @@ const config: Configuration = {
             loader: "ts-loader",
             options: {
               configFile: isDevelopment
-                ? "tsconfig.dev.client.json"
-                : "tsconfig.client.json",
+                ? join(
+                    CURRENT_WORKING_DIR,
+                    "configuration/tsconfig/tsconfig.dev.client.json"
+                  )
+                : join(
+                    CURRENT_WORKING_DIR,
+                    "configuration/tsconfig/tsconfig.client.json"
+                  ),
               transpileOnly: true,
               ...(isDevelopment && {
                 getCustomTransformers: () => ({
@@ -42,7 +48,7 @@ const config: Configuration = {
         ],
       },
       {
-        test: /\.(png|svg|jpg|jpeg|gif)$/i,
+        test: /\.(png|svg|jpg|jpeg|gif|ico)$/i,
         type: "asset/resource",
         generator: {
           filename: "images/[hash][ext][query]",
@@ -57,7 +63,10 @@ const config: Configuration = {
     isDevelopment && new ReactRefreshPlugin(),
     new ForkTsCheckerWebpackPlugin({
       typescript: {
-        configFile: "tsconfig.dev.client.json",
+        configFile: join(
+          CURRENT_WORKING_DIR,
+          "configuration/tsconfig/tsconfig.dev.client.json"
+        ),
       },
     }),
     isDevelopment && new HotModuleReplacementPlugin(),

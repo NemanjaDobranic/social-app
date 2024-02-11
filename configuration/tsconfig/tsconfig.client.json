@@ -11,5 +11,5 @@
     "moduleResolution": "node",
     "sourceMap": true
   },
-  "include": ["client/src"]
+  "include": ["../../client/src"]
 }
