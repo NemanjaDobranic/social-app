@@ -3,13 +3,6 @@ import { connectToDatabase } from "./services/database.service";
 import app from "./express";
 import "dotenv/config";
 
-//comment out before building for production
-devBundle.compile(app);
-
-app.get("/", (_, res) => {
-  res.sendFile("index.html", { root: "client/public" });
-});
-
 const port = process.env.PORT || 8080;
 app
   .listen(port, () => {
