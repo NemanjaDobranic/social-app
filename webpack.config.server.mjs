@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { join } from "path";
 import nodeExternals from "webpack-node-externals";
 
@@ -9,7 +10,7 @@ const config = {
   entry: {
     main: "/server/index.ts",
   },
-  externalsPresets: { node: true }, // in order to ignore built-in modules like path, fs, etc.
+  externalsPresets: { node: true },
   externals: [nodeExternals()],
   output: {
     path: join(CURRENT_WORKING_DIR, "dist"),

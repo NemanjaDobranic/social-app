@@ -1,7 +1,6 @@
-import devBundle from "./devBundle";
+import "dotenv/config";
 import { connectToDatabase } from "./services/database.service";
 import app from "./express";
-import "dotenv/config";
 
 const port = process.env.PORT || 8080;
 app
