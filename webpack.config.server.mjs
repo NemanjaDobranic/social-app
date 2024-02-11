@@ -1,24 +1,24 @@
-const path = require("path");
-const isDevelopment = process.env.NODE_ENV !== "production";
-const nodeExternals = require("webpack-node-externals");
+import { join } from "path";
+import nodeExternals from "webpack-node-externals";
 
-module.exports = {
+const isDevelopment = process.env.NODE_ENV !== "production";
+const CURRENT_WORKING_DIR = process.cwd();
+
+const config = {
   mode: isDevelopment ? "development" : "production",
-  devServer: {
-    client: { overlay: false },
-  },
   entry: {
     main: "/server/index.ts",
   },
   externalsPresets: { node: true }, // in order to ignore built-in modules like path, fs, etc.
   externals: [nodeExternals()],
   output: {
-    path: path.resolve(__dirname, "dist"),
+    path: join(CURRENT_WORKING_DIR, "dist"),
     filename: "server.generated.js",
     publicPath: "/",
   },
   devServer: {
-    port: process.env.PORT || 7000
+    client: { overlay: false },
+    port: process.env.PORT || 7000,
   },
   module: {
     rules: [
@@ -44,3 +44,5 @@ module.exports = {
     extensions: [".js", ".ts", ".tsx"],
   },
 };
+
+export default config;
