@@ -1,7 +1,6 @@
 import "dotenv/config";
 import { join } from "path";
 import nodeExternals from "webpack-node-externals";
-
 const isDevelopment = process.env.NODE_ENV !== "production";
 const CURRENT_WORKING_DIR = process.cwd();
 
@@ -39,8 +38,8 @@ const config = {
         test: /\.(png|svg|jpg|jpeg|gif)$/i,
         type: "asset/resource",
         generator: {
-          filename: 'images/[hash][ext][query]'
-        }
+          filename: "images/[hash][ext][query]",
+        },
       },
     ],
   },
