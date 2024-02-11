@@ -1,17 +1,22 @@
 import { Configuration, HotModuleReplacementPlugin } from "webpack";
-import { resolve } from "path";
+import { join } from "path";
 import ReactRefreshPlugin from "@pmmmwh/react-refresh-webpack-plugin";
 import ForkTsCheckerWebpackPlugin from "fork-ts-checker-webpack-plugin";
-import HtmlWebpackPlugin from "html-webpack-plugin";
 import ReactRefreshTypeScript from "react-refresh-typescript";
+const CURRENT_WORKING_DIR = process.cwd();
 
 const isDevelopment = process.env.NODE_ENV !== "production";
 const config: Configuration = {
   mode: isDevelopment ? "development" : "production",
   entry: [
     "webpack-hot-middleware/client?reload=true",
-    "./client/src/index.tsx",
+    join(CURRENT_WORKING_DIR, "client/src/index.tsx"),
   ],
+  output: {
+    path: join(CURRENT_WORKING_DIR, "/dist"),
+    filename: "bundle.js",
+    publicPath: "/dist/",
+  },
   module: {
     rules: [
       {
@@ -40,16 +45,8 @@ const config: Configuration = {
       },
     ],
   },
-  optimization: {
-    runtimeChunk: "single",
-  },
-  devtool: "source-map",
   resolve: {
     extensions: [".tsx", ".ts", ".js"],
-  },
-  output: {
-    filename: "[name].js",
-    path: resolve(__dirname, "dist"),
   },
   plugins: [
     isDevelopment && new ReactRefreshPlugin(),
@@ -57,10 +54,6 @@ const config: Configuration = {
       typescript: {
         configFile: "tsconfig.dev.client.json",
       },
-    }),
-    new HtmlWebpackPlugin({
-      filename: "index.html",
-      template: "./client/public/index.html",
     }),
     isDevelopment && new HotModuleReplacementPlugin(),
   ].filter(Boolean),
