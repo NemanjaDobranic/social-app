@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import Home from "./core/home/Home";
 import Users from "./user/users/Users";
@@ -8,8 +8,16 @@ import Profile from "./user/profile/Profile";
 import EditProfile from "./user/edit-profile/EditProfile";
 import PrivateRoute from "./auth/PrivateRoute";
 import Menu from "./core/menu/Menu";
+import { useSSRDone } from "./hooks";
+import LoadingScreen from "./components/LoadingScreen";
 
 const MainRouter = () => {
+  const isSSRDone = useSSRDone();
+
+  if (!isSSRDone) {
+    return <LoadingScreen />;
+  }
+
   return (
     <>
       <Menu />
