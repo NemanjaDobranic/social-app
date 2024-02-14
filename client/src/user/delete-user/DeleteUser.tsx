@@ -9,22 +9,23 @@ import {
 } from "@mui/material";
 import { Delete } from "@mui/icons-material";
 import React, { useState } from "react";
-import { clearJwt, isAuthenticated } from "../../auth/auth-helper";
-import { Jwt } from "../../types/auth";
+import useAuthentication from "../../hooks/useAuthentication";
 import { remove } from "../api-user";
 import { useNavigate } from "react-router-dom";
 
 const DeleteUser = () => {
   const [open, setOpen] = useState(false);
-  const jwt = isAuthenticated() as Jwt;
+  const [jwt, , clearJwt] = useAuthentication();
   const navigate = useNavigate();
 
   const deleteAccount = () => {
-    remove({ userId: jwt.user._id }, jwt.token)
-      .then(() => {
-        clearJwt(() => navigate("/"));
-      })
-      .catch((error) => console.log(error));
+    jwt &&
+      remove({ userId: jwt.user._id }, jwt.token)
+        .then(() => {
+          clearJwt();
+          navigate("/");
+        })
+        .catch((error) => console.log(error));
   };
 
   return (
