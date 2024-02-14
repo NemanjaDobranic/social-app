@@ -1,4 +1,12 @@
-import { Document, Model, model, Query, Schema, Types } from "mongoose";
+import {
+  Document,
+  Model,
+  model,
+  Query,
+  Schema,
+  Types,
+  UpdateQuery,
+} from "mongoose";
 import { createHmac } from "crypto";
 
 export interface User {
@@ -13,7 +21,7 @@ export interface User {
 interface UserBaseDocument extends User, Document {
   _password: String;
   authenticate(plainText: String): Boolean;
-  encryptPassword(password: String): String;
+  encryptPassword(password: String, salt?: String): String;
   makeSalt(): String;
 }
 
@@ -46,6 +54,17 @@ const UserSchema = new Schema<UserDocument, UserModel>({
   salt: String,
 });
 
+UserSchema.pre("findOneAndUpdate", async function (next) {
+  const update = this.getUpdate() as UpdateQuery<UserBaseDocument>;
+  if (update.password) {
+    update.hashed_password = UserSchema.methods.encryptPassword(
+      update.password,
+      update.salt
+    );
+  }
+  next();
+});
+
 //Virtual
 UserSchema.virtual("password")
   .set(function (password: String) {
@@ -59,9 +78,9 @@ UserSchema.virtual("password")
 
 //Methods
 UserSchema.methods = {
-  encryptPassword: function (password) {
+  encryptPassword: function (password, salt) {
     try {
-      const key = Buffer.from(this.salt);
+      const key = Buffer.from(this?.salt || salt);
       const data = Buffer.from(password);
       return createHmac("sha512", key).update(data).digest("hex");
     } catch (_) {
@@ -79,11 +98,11 @@ UserSchema.methods = {
 //Validators
 UserSchema.path("hashed_password").validate(function () {
   if (this._password && this._password.length < 6) {
-    this.invalidate("_password", "Password must be at least 6 characters.");
+    this.invalidate("password", "Password must be at least 6 characters.");
   }
 
   if (this.isNew && !this._password?.trim()) {
-    this.invalidate("_password", "Password is required");
+    this.invalidate("password", "Password is required");
   }
 });
 

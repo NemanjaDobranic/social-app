@@ -8,7 +8,7 @@ interface CreateUserRequest extends Request {
   body: User;
 }
 interface UpdateUserRequest extends Request {
-  body: Partial<User>;
+  body: Partial<UserDocument>;
 }
 type Locals = {
   profile: FlattenMaps<UserDocument> & {
@@ -79,7 +79,7 @@ export const update = async (
       ...req.body,
       updated: new Date(Date.now()),
     };
-    const updated = await UserModel.findByIdAndUpdate(user._id, user, {
+    const updated = await UserModel.findOneAndUpdate({ _id: user._id }, user, {
       new: true,
     }).lean();
     res.json(getPojoUser(updated));
