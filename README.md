@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository builds upon the simple MERN skeleton app, adding user authentication features. It includes user schema definition with fields for name, email, created and updated timestamps, hashed password, and salt. Additionally, it implements validation, authentication using JSON Web Token (JWT), error handling, and user CRUD (Create, Read, Update, Delete) APIs. The app also integrates user authentication for sign-in, sign-out, and protected routes using express-jwt middleware.
+This repository builds upon the simple MERN simple setup app, adding user authentication features. It includes user schema definition with fields for name, email, created and updated timestamps, hashed password, and salt. Additionally, it implements validation, authentication using JSON Web Token (JWT), error handling, and user CRUD (Create, Read, Update, Delete) APIs. The app also integrates user authentication for sign-in, sign-out, and protected routes using express-jwt middleware.
 
 ## Features
 
