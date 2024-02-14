@@ -1,29 +1,41 @@
+import React, { useEffect, useState } from "react";
 import { AppBar, Button, IconButton, Toolbar, Typography } from "@mui/material";
 import { Home } from "@mui/icons-material";
-import React, { useState, useEffect } from "react";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import theme from "../../theme";
-import { clearJwt, isAuthenticated } from "../../auth/auth-helper";
+import { useAuthentication } from "../../hooks";
+import { Jwt } from "../../types/auth";
 
 const Menu = () => {
-  const location = useLocation();
   const navigate = useNavigate();
-  const [isAuth, setIsAuth] = useState(isAuthenticated());
+  const [initialJwt, , clearJwt] = useAuthentication();
+  const [jwt, setJwt] = useState(initialJwt);
 
   useEffect(() => {
-    setIsAuth(isAuthenticated());
-  }, [location.pathname]);
+    const handleJwtChange = (event: CustomEvent<Jwt | undefined>) => {
+      setJwt(event.detail);
+    };
+
+    window.addEventListener(
+      "jwtChange",
+      handleJwtChange as EventListenerOrEventListenerObject
+    );
+    return () => {
+      window.removeEventListener(
+        "jwtChange",
+        handleJwtChange as EventListenerOrEventListenerObject
+      );
+    };
+  }, []);
 
   const styleLink = ({ isActive }: { isActive: Boolean }) =>
     isActive ? { color: theme.palette.secondary.main } : { color: "#ffffff" };
 
-  const signOut = () =>
-    clearJwt(() => {
-      setIsAuth(isAuthenticated());
-      navigate("/");
-    });
+  const signOut = () => {
+    clearJwt();
+    navigate("/");
+  };
 
-    
   return (
     <AppBar position="static">
       <Toolbar>
@@ -37,7 +49,7 @@ const Menu = () => {
           <Button color="inherit">Users</Button>
         </NavLink>
 
-        {!isAuth ? (
+        {!jwt ? (
           <>
             <NavLink to="/sign-up" style={styleLink}>
               <Button color="inherit">Sign Up</Button>
@@ -48,7 +60,7 @@ const Menu = () => {
           </>
         ) : (
           <>
-            <NavLink to={`/user/${isAuth.user._id}`} style={styleLink}>
+            <NavLink to={`/user/${jwt.user._id}`} style={styleLink}>
               <Button color="inherit">My Profile</Button>
             </NavLink>
             <Button color="inherit" onClick={signOut}>
