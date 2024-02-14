@@ -1,32 +1,45 @@
-# MERN Skeleton App with Webpack Hot Middleware
+# MERN Skeleton App with Webpack Hot Middleware and User Authentication
 
 ## Overview
 
-This repository contains a simple MERN (MongoDB, Express, React, Node.js) skeleton app configured with Webpack Hot Middleware. The purpose of this setup is to facilitate the integration of hot reloading into an existing server without relying on webpack-dev-server. The project utilizes ES modules by default and includes configurations for React, TypeScript, and Node.js with Express.
+This repository builds upon the simple MERN skeleton app, adding user authentication features. It includes user schema definition with fields for name, email, created and updated timestamps, hashed password, and salt. Additionally, it implements validation, authentication using JSON Web Token (JWT), error handling, and user CRUD (Create, Read, Update, Delete) APIs. The app also integrates user authentication for sign-in, sign-out, and protected routes using express-jwt middleware.
 
 ## Features
 
-1. **Webpack Compilation:**
+1. **User Schema:**
 
-   - Compiles JavaScript code using Webpack.
-   - Manages dependencies and creates optimized bundles.
+   - Defines a user schema with fields for name, email, created and updated timestamps, hashed password, and salt.
 
-2. **Server Integration:**
+2. **Validation:**
 
-   - Developed with Express, the app runs on port 7000.
-   - Utilizes webpack-dev-middleware to serve bundles directly in development, eliminating the need for manual refreshes.
+   - Validates user input for registration and login forms to ensure data integrity.
 
-3. **Hot Module Replacement (HMR):**
-   - Enables hot module replacement, allowing code changes to be reflected in the browser without requiring full page reloads.
-   - Accelerates development by providing a seamless and efficient coding experience.
+3. **Authentication**
+
+   - Implements user authentication using JSON Web Token (JWT).
+   - Generates a JWT token upon successful login and stores it in the client's local storage.
+
+4. **Error Handling**
+
+   - Handles errors gracefully, providing meaningful responses to clients.
+
+5. **CRUD APIs**
+
+   - Implements CRUD APIs for managing users, including create, read, update, and delete operations.
+
+6. **Protected Routes**
+   - Uses express-jwt middleware to protect routes that require authentication.
+   - Redirects unauthenticated users to the login page.
 
 ## Tech Stack
 
 - React
 - TypeScript
+- Material-UI (for styling)
 - Node.js
 - Express
 - MongoDB
+- JSON Web Token (JWT)
 
 ## Getting Started
 
@@ -39,7 +52,7 @@ Ensure you have Node.js and npm installed on your machine.
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/NemanjaDobranic/mern-simplesetup.git
+   https://github.com/NemanjaDobranic/mern-skeleton.git
    ```
 
 2. Install dependencies:
@@ -48,19 +61,15 @@ Ensure you have Node.js and npm installed on your machine.
    npm install
    ```
 
-### Usage
+3. Set up MongoDB database, configure the connection and miscellaneous in **.env** file.
 
-1. Start the development server:
+4. Start the development server:
 
 ```bash
 npm run development
 ```
 
-This will compile your JavaScript code using Webpack, serve the bundles using webpack-dev-middleware, and enable hot module replacement for an optimal development experience.
-
-2. Open your browser and navigate to http://localhost:7000
-
-3. Begin developing your application, and witness changes being automatically reflected in the browser without the need for manual refreshes.
+5. Open your browser and navigate to http://localhost:7000
 
 ## License
 
