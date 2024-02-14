@@ -9,7 +9,7 @@ import {
   Heading,
 } from "./sign-in.styles";
 import { CardActions, CardContent } from "@mui/material";
-import { signIn } from "../api-auth";
+import { signIn } from "./api-auth";
 import { Credential } from "../../types/auth";
 import { useLocation, useNavigate } from "react-router-dom";
 import useAuthentication from "../../hooks/useAuthentication";

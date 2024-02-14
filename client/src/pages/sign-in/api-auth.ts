@@ -1,6 +1,6 @@
-import { Credential } from "../types/auth";
+import { Credential } from "../../types/auth";
 import { StatusCodes } from "http-status-codes/build/cjs/status-codes";
-import { CustomError } from "../types/custom-error";
+import { CustomError } from "../../types/custom-error";
 
 const url = "/auth";
 
