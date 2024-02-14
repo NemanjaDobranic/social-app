@@ -12,11 +12,10 @@ import {
 } from "@mui/material";
 import { Link } from "react-router-dom";
 import { Edit, Person } from "@mui/icons-material";
-import { isAuthenticated } from "../../auth/auth-helper";
+import useAuthentication from "../../hooks/useAuthentication";
 import { read } from "../api-user";
 import { useNavigate, useParams } from "react-router";
 import { User } from "../../types/user";
-import { Jwt } from "../../types/auth";
 import DeleteUser from "../delete-user/DeleteUser";
 
 const Profile = () => {
@@ -29,15 +28,16 @@ const Profile = () => {
   });
   const navigate = useNavigate();
   const params = useParams();
-  const jwt = isAuthenticated() as Jwt;
+  const [jwt] = useAuthentication();
 
   useEffect(() => {
     const ctrl = new AbortController();
     const signal = ctrl.signal;
 
-    read({ userId: params.userId as string }, jwt.token, signal)
-      .then((data) => setUser(data))
-      .catch((_) => navigate("/sign-in"));
+    jwt &&
+      read({ userId: params.userId as string }, jwt.token, signal)
+        .then((data) => setUser(data))
+        .catch((_) => navigate("/sign-in"));
 
     return () => {
       ctrl.abort();
@@ -55,7 +55,7 @@ const Profile = () => {
             </Avatar>
           </ListItemAvatar>
           <ListItemText primary={user.name} secondary={user.email} />
-          {jwt.user && jwt.user._id === user._id && (
+          {jwt && jwt.user && jwt.user._id === user._id && (
             <ListItemSecondaryAction>
               <Link to={"/user/edit/" + user._id}>
                 <IconButton aria-label="Edit">

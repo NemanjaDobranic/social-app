@@ -12,8 +12,7 @@ import { CardActions, CardContent } from "@mui/material";
 import { ProfileSignUp } from "../../types/user";
 import { create, read, update } from "../api-user";
 import theme from "../../theme";
-import { isAuthenticated } from "../../auth/auth-helper";
-import { Jwt } from "../../types/auth";
+import useAuthentication from "../../hooks/useAuthentication";
 import { useNavigate } from "react-router-dom";
 
 const EditProfile = () => {
@@ -23,21 +22,23 @@ const EditProfile = () => {
     email: "",
     error: "",
   });
-  const jwt = isAuthenticated() as Jwt;
+  const [jwt] = useAuthentication();
   const navigate = useNavigate();
 
   useEffect(() => {
     const ctrl = new AbortController();
     const signal = ctrl.signal;
 
-    read({ userId: jwt.user._id }, jwt.token, signal).then(({ name, email }) =>
-      setValues(() => ({
-        name,
-        email,
-        password: "",
-        error: "",
-      }))
-    );
+    jwt &&
+      read({ userId: jwt.user._id }, jwt.token, signal).then(
+        ({ name, email }) =>
+          setValues(() => ({
+            name,
+            email,
+            password: "",
+            error: "",
+          }))
+      );
 
     return () => {
       ctrl.abort();
@@ -57,9 +58,10 @@ const EditProfile = () => {
       password,
     };
 
-    update({ userId: jwt.user._id }, jwt.token, user)
-      .then(({ _id }) => navigate("/user/" + _id))
-      .catch((e) => setValues({ ...values, error: e.message }));
+    jwt &&
+      update({ userId: jwt.user._id }, jwt.token, user)
+        .then(({ _id }) => navigate("/user/" + _id))
+        .catch((e) => setValues({ ...values, error: e.message }));
   };
 
   return (

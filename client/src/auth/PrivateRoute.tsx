@@ -1,9 +1,11 @@
 import React from "react";
-import { isAuthenticated } from "./auth-helper";
+import {  useAuthentication } from "../hooks";
 import { Navigate, Outlet } from "react-router";
 
 const PrivateRoute = () => {
-  return isAuthenticated() ? <Outlet /> : <Navigate to="/sign-in" />;
+  const [jwt] = useAuthentication();
+
+  return jwt ? <Outlet /> : <Navigate to="/sign-in" />;
 };
 
 export default PrivateRoute;
