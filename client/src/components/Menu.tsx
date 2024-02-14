@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 import { AppBar, Button, IconButton, Toolbar, Typography } from "@mui/material";
 import { Home } from "@mui/icons-material";
 import { NavLink, useNavigate } from "react-router-dom";
-import theme from "../../theme";
-import { useAuthentication } from "../../hooks";
-import { Jwt } from "../../types/auth";
+import theme from "../theme";
+import { useAuthentication } from "../hooks";
+import { Jwt } from "../types/auth";
 
 const Menu = () => {
   const navigate = useNavigate();

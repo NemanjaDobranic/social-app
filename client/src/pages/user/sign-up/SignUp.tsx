@@ -18,9 +18,9 @@ import {
   DialogTitle,
   Button,
 } from "@mui/material";
-import { ProfileSignUp } from "../../types/user";
 import { create } from "../api-user";
 import { Link } from "react-router-dom";
+import { ProfileSignUp } from "../../../types/user";
 
 const SignUp = () => {
   const [values, setValues] = useState({

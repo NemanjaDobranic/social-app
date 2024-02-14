@@ -1,7 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import { list } from "../api-user";
-import { User } from "../../types/user";
+import { User } from "../../../types/user";
 import { ListItemText, Paper, Typography } from "./users.styles";
 import {
   Avatar,

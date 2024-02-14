@@ -9,9 +9,9 @@ import {
 } from "@mui/material";
 import { Delete } from "@mui/icons-material";
 import React, { useState } from "react";
-import useAuthentication from "../../hooks/useAuthentication";
 import { remove } from "../api-user";
 import { useNavigate } from "react-router-dom";
+import { useAuthentication } from "../../../hooks";
 
 const DeleteUser = () => {
   const [open, setOpen] = useState(false);

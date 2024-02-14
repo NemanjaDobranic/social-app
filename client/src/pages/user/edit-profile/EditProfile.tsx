@@ -9,11 +9,11 @@ import {
   InputField,
 } from "../sign-up/sign-up.styles";
 import { CardActions, CardContent } from "@mui/material";
-import { ProfileSignUp } from "../../types/user";
 import { create, read, update } from "../api-user";
-import theme from "../../theme";
-import useAuthentication from "../../hooks/useAuthentication";
 import { useNavigate } from "react-router-dom";
+import { useAuthentication } from "../../../hooks";
+import theme from "../../../theme";
+import { ProfileSignUp } from "../../../types/user";
 
 const EditProfile = () => {
   const [values, setValues] = useState({

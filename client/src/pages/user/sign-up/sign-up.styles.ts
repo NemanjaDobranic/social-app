@@ -6,7 +6,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import "../../theme";
+import "../../../theme";
 
 export const Wrapper = styled(Card)(({ theme }) => ({
   maxWidth: 600,

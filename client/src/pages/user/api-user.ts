@@ -1,6 +1,6 @@
 import { StatusCodes } from "http-status-codes";
-import { CustomError } from "../types/custom-error";
-import { ProfileSignUp, User, UserParams } from "../types/user";
+import { CustomError } from "../../types/custom-error";
+import { ProfileSignUp, User, UserParams } from "../../types/user";
 
 const url = "/api/users";
 

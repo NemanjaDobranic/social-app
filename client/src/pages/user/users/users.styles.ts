@@ -4,7 +4,7 @@ import {
   Typography as PlainTypography,
   ListItemText as PlainListItemText,
 } from "@mui/material";
-import "../../theme";
+import "../../../theme";
 
 export const Paper = styled(PlainPaper)(({ theme }) => ({
   padding: theme.spacing(1),

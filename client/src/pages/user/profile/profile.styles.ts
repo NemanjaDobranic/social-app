@@ -1,5 +1,5 @@
 import { styled, Paper, Typography } from "@mui/material";
-import "../../theme";
+import "../../../theme";
 
 export const Wrapper = styled(Paper)(({ theme }) => ({
   maxWidth: 600,

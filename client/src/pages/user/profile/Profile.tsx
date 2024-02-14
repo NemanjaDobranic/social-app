@@ -12,11 +12,11 @@ import {
 } from "@mui/material";
 import { Link } from "react-router-dom";
 import { Edit, Person } from "@mui/icons-material";
-import useAuthentication from "../../hooks/useAuthentication";
 import { read } from "../api-user";
 import { useNavigate, useParams } from "react-router";
-import { User } from "../../types/user";
 import DeleteUser from "../delete-user/DeleteUser";
+import { useAuthentication } from "../../../hooks";
+import { User } from "../../../types/user";
 
 const Profile = () => {
   const [user, setUser] = useState<User>({

@@ -1,13 +1,13 @@
-import React, { Suspense } from "react";
+import React from "react";
 import { Route, Routes } from "react-router-dom";
-import Home from "./core/home/Home";
-import Users from "./user/users/Users";
-import SignUp from "./user/sign-up/SignUp";
+import Home from "./pages/home/Home";
+import Users from "./pages/user/users/Users";
+import SignUp from "./pages/user/sign-up/SignUp";
 import SignIn from "./auth/sign-in/SignIn";
-import Profile from "./user/profile/Profile";
-import EditProfile from "./user/edit-profile/EditProfile";
+import Profile from "./pages/user/profile/Profile";
+import EditProfile from "./pages/user/edit-profile/EditProfile";
 import PrivateRoute from "./auth/PrivateRoute";
-import Menu from "./core/menu/Menu";
+import Menu from "./components/Menu";
 import { useSSRDone } from "./hooks";
 import LoadingScreen from "./components/LoadingScreen";
 
