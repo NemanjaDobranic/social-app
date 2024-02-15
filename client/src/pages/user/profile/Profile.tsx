@@ -23,6 +23,7 @@ const Profile = () => {
     _id: "",
     email: "",
     name: "",
+    about: "",
     created: "",
     updated: "",
   });
@@ -69,7 +70,8 @@ const Profile = () => {
         <Divider />
         <ListItem>
           <ListItemText
-            primary={
+            primary={user.about}
+            secondary={
               "Joined: " + new Date(user.created as string).toDateString()
             }
           />

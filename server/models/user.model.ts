@@ -12,6 +12,7 @@ import { createHmac } from "crypto";
 export interface User {
   name: String;
   email: String;
+  about: String;
   created: Date;
   updated: Date;
   hashed_password: String;
@@ -41,6 +42,10 @@ const UserSchema = new Schema<UserDocument, UserModel>({
     unique: true,
     match: [/.+\@.+\..+/, "Please fill a valid email address"],
     required: [true, "Email is required"],
+  },
+  about: {
+    type: String,
+    trim: true,
   },
   created: {
     type: Date,

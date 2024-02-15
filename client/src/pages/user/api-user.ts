@@ -62,7 +62,7 @@ export const read = async (
 export const update = async (
   params: UserParams,
   token: string,
-  user: ProfileSignUp
+  user: Partial<User>
 ) => {
   const response = await fetch(`${url}/${params.userId}`, {
     method: "PUT",

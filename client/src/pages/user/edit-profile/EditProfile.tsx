@@ -13,11 +13,12 @@ import { create, read, update } from "../api-user";
 import { useNavigate } from "react-router-dom";
 import { useAuthentication } from "../../../hooks";
 import theme from "../../../theme";
-import { ProfileSignUp } from "../../../types/user";
+import { ProfileSignUp, User } from "../../../types/user";
 
 const EditProfile = () => {
   const [values, setValues] = useState({
     name: "",
+    about: "",
     password: "",
     email: "",
     error: "",
@@ -31,10 +32,11 @@ const EditProfile = () => {
 
     jwt &&
       read({ userId: jwt.user._id }, jwt.token, signal).then(
-        ({ name, email }) =>
+        ({ name, email, about }) =>
           setValues(() => ({
             name,
             email,
+            about,
             password: "",
             error: "",
           }))
@@ -51,15 +53,16 @@ const EditProfile = () => {
     };
 
   const submit = () => {
-    const { name, email, password } = values;
-    const user: ProfileSignUp = {
+    const { name, email, password, about } = values;
+    const body: Partial<User> = {
       name,
       email,
+      about,
       password,
     };
 
     jwt &&
-      update({ userId: jwt.user._id }, jwt.token, user)
+      update({ userId: jwt.user._id }, jwt.token, body)
         .then(({ _id }) => navigate("/user/" + _id))
         .catch((e) => setValues({ ...values, error: e.message }));
   };
@@ -76,6 +79,15 @@ const EditProfile = () => {
             label="Name"
             value={values.name}
             onChange={handleChange("name")}
+            margin="normal"
+          />
+          <InputField
+            id="about"
+            label="About"
+            multiline
+            rows="2"
+            value={values.about}
+            onChange={handleChange("about")}
             margin="normal"
           />
           <InputField
