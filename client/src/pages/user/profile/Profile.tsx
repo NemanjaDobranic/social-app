@@ -23,6 +23,7 @@ const Profile = () => {
     _id: "",
     email: "",
     name: "",
+    photo: null,
     about: "",
     created: "",
     updated: "",

@@ -1,4 +1,4 @@
-import { pink } from "@mui/material/colors";
+import { orange, teal } from "@mui/material/colors";
 import { createTheme } from "@mui/material/styles";
 
 declare module "@mui/material/styles/createPalette" {
@@ -18,19 +18,19 @@ const theme = createTheme({
   },
   palette: {
     primary: {
-      light: "#5c67a3",
-      main: "#3f4771",
-      dark: "#2e355b",
+      light: "#52c7b8",
+      main: "#009688",
+      dark: "#00675b",
       contrastText: "#fff",
     },
     secondary: {
-      light: "#ff79b0",
-      main: "#ff4081",
-      dark: "#c60055",
+      light: "#ffd95b",
+      main: "#ffa726",
+      dark: "#c77800",
       contrastText: "#000",
     },
-    openTitle: "#3f4771",
-    protectedTitle: pink["400"],
+    openTitle: teal[700],
+    protectedTitle: orange[700],
     mode: "light",
   },
 

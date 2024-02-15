@@ -7,18 +7,21 @@ import {
   ErrorIcon,
   Heading,
   InputField,
+  UploadFileLabel,
 } from "../sign-up/sign-up.styles";
-import { CardActions, CardContent } from "@mui/material";
-import { create, read, update } from "../api-user";
+import { CardActions, CardContent, Button } from "@mui/material";
+import { FileUpload } from "@mui/icons-material";
+import { read, update } from "../api-user";
 import { useNavigate } from "react-router-dom";
 import { useAuthentication } from "../../../hooks";
 import theme from "../../../theme";
-import { ProfileSignUp, User } from "../../../types/user";
+import { User } from "../../../types/user";
 
 const EditProfile = () => {
-  const [values, setValues] = useState({
+  const [values, setValues] = useState<Partial<User>>({
     name: "",
     about: "",
+    photo: null,
     password: "",
     email: "",
     error: "",
@@ -32,11 +35,12 @@ const EditProfile = () => {
 
     jwt &&
       read({ userId: jwt.user._id }, jwt.token, signal).then(
-        ({ name, email, about }) =>
+        ({ name, email, about, photo }) =>
           setValues(() => ({
             name,
             email,
             about,
+            photo,
             password: "",
             error: "",
           }))
@@ -48,18 +52,23 @@ const EditProfile = () => {
   }, []);
 
   const handleChange =
-    (name: string) => (event: ChangeEvent<HTMLInputElement>) => {
-      setValues({ ...values, [name]: event.target.value });
-    };
+    (name: string) => (event: ChangeEvent<HTMLInputElement>) =>
+      setValues({
+        ...values,
+        [name]:
+          name === "photo"
+            ? event.target.files
+              ? event.target.files[0]
+              : null
+            : event.target.value,
+      });
 
   const submit = () => {
-    const { name, email, password, about } = values;
-    const body: Partial<User> = {
-      name,
-      email,
-      about,
-      password,
-    };
+    const formData = new FormData();
+    Object.keys(values).forEach((key) => {
+      console.log(key, values[key]);
+      formData.append(key, values[key]);
+    });
 
     jwt &&
       update({ userId: jwt.user._id }, jwt.token, body)
@@ -74,6 +83,21 @@ const EditProfile = () => {
           <Heading variant="h6" style={{ color: theme.palette.protectedTitle }}>
             Edit Profile
           </Heading>
+
+          <UploadFileLabel htmlFor="icon-button-file">
+            <Button variant="contained" component="span">
+              Upload <FileUpload />
+            </Button>
+            <span>{values.photo && values.photo.name}</span>
+          </UploadFileLabel>
+          <input
+            accept="image/*"
+            type="file"
+            onChange={handleChange("photo")}
+            style={{ display: "none" }}
+            id="icon-button-file"
+          />
+
           <InputField
             id="name"
             label="Name"

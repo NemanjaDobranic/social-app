@@ -13,6 +13,10 @@ export interface User {
   name: String;
   email: String;
   about: String;
+  photo: {
+    data: Buffer;
+    contentType: String;
+  };
   created: Date;
   updated: Date;
   hashed_password: String;
@@ -47,16 +51,20 @@ const UserSchema = new Schema<UserDocument, UserModel>({
     type: String,
     trim: true,
   },
-  created: {
-    type: Date,
-    default: Date.now,
+  photo: {
+    data: Buffer,
+    contentType: String,
   },
-  updated: Date,
   hashed_password: {
     type: String,
     required: [true, "Password is required"],
   },
   salt: String,
+  created: {
+    type: Date,
+    default: Date.now,
+  },
+  updated: Date,
 });
 
 UserSchema.pre("findOneAndUpdate", async function (next) {

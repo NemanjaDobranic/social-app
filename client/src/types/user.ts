@@ -12,6 +12,7 @@ export interface User {
   _id: string;
   name: string;
   email: string;
+  photo: File | null;
   password?: string;
   about: string;
   created: string;

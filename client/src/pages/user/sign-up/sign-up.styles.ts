@@ -5,6 +5,7 @@ import {
   Icon,
   TextField,
   Typography,
+  FormLabel,
 } from "@mui/material";
 import "../../../theme";
 
@@ -30,6 +31,16 @@ export const InputField = styled(TextField)(({ theme }) => ({
 export const SubmitButton = styled(Button)(({ theme }) => ({
   margin: "auto",
   marginBottom: theme.spacing(2),
+}));
+
+export const UploadFileLabel = styled(FormLabel)(({ theme }) => ({
+  display: "flex",
+  width: "fit-content",
+  margin: "auto",
+  alignItems: "center",
+  columnGap: theme.spacing(1),
+  marginTop: theme.spacing(2),
+  marginBottom: theme.spacing(1),
 }));
 
 export const ErrorIcon = styled(Icon)(() => ({
