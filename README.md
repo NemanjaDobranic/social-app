@@ -10,6 +10,28 @@ A full stack user platform built with **React, Express, MongoDB and TypeScript**
 - **Server-side rendering.** Express renders the React app to HTML, including Material UI styles, and the client hydrates it.
 - **Developer setup.** Custom webpack configuration for the client and the server, with hot module replacement and React Fast Refresh in development.
 
+## Screenshots
+
+### Home
+
+![Home](./screenshots/home.png)
+
+### Users
+
+![Users](./screenshots/users.png)
+
+### Sign up
+
+![Sign up](./screenshots/sign-up.png)
+
+### Sign in
+
+![Sign in](./screenshots/sign-in.png)
+
+### Profile
+
+![Profile](./screenshots/profile.png)
+
 ## Tech stack
 
 | Layer | Tools |
